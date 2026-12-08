@@ -94,10 +94,10 @@ public:
         if (abs(speed) < 0.1) speed = 0;
 
         double p = (90 - phi) * (M_PI / 180);
-        double t = (270 + theta) * (M_PI / 180);
+        double t = theta * (M_PI / 180);
 
-        double y = speed * sinf(p) * cosf(t);
-        double x = speed * sinf(p) * sinf(t);
+        double x = speed * sinf(p) * cosf(t);
+        double y = speed * sinf(p) * sinf(t);
         double z = speed * cosf(p);
 
         // RCLCPP_DEBUG(node_->get_logger(), "%s speed: <%.2f, %.2f, %.2f>", motor_speed_topic.c_str(), x, y, z);
